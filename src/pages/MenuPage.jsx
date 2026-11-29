@@ -11,7 +11,7 @@ import useMenuData from "../hooks/useMenuData";
 
 const MenuPage = () => {
   const foodMenuData = useMenuData() || [];
-  // console.log(foodMenuData);
+  console.log(foodMenuData);
 
   const offeredMenuData = foodMenuData?.filter(
     (item) => item.category === "offered",
@@ -39,7 +39,7 @@ const MenuPage = () => {
   const drinkMenuData = foodMenuData?.filter(
     (item) => item.category === "drink",
   );
-  console.log(drinkMenuData);
+  // console.log(drinkMenuData);
 
   return (
     <>

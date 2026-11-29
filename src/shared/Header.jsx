@@ -2,11 +2,11 @@ import { Link, NavLink } from "react-router";
 import Container from "./Container";
 import useAuth from "../hooks/useAuth";
 import { FaShoppingCart } from "react-icons/fa";
-import useCartsData from "../hooks/useCartsData";
+import useCartData from "../hooks/useCartData";
 
 const Header = () => {
   const { user, signOutUser } = useAuth();
-  const [cartsData] = useCartsData();
+  const [cartData] = useCartData();
 
   const links = (
     <>
@@ -23,7 +23,7 @@ const Header = () => {
         <NavLink to="/dashboard">
           <FaShoppingCart size={20}></FaShoppingCart>
           <div className="badge badge-sm badge-secondary">
-            {cartsData.length}
+            {cartData.length}
           </div>
         </NavLink>
       </li>

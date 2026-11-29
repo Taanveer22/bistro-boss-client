@@ -1,18 +1,18 @@
 import { FaTrash } from "react-icons/fa";
-import useCartsData from "../../hooks/useCartsData";
 import Swal from "sweetalert2";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
+import useCartData from "../../hooks/useCartData";
 
 const MyCart = () => {
-  const [cartsData, refetch] = useCartsData();
+  const [cartData, refetch] = useCartData();
   const axiosSecure = useAxiosSecure();
 
-  const cartsPrice = cartsData.reduce(
+  const cartsPrice = cartData.reduce(
     (total, currentValue) => total + currentValue.price,
     0,
   );
 
-  const handleDeleteFromCarts = (id) => {
+  const handleDeleteFromCart = (id) => {
     // console.log(id);
     Swal.fire({
       title: "Are you sure?",
@@ -54,7 +54,7 @@ const MyCart = () => {
     <section>
       <div className="flex items-center justify-evenly">
         <h1 className="text-2xl font-medium">
-          Total Orders : {cartsData.length}
+          Total Orders : {cartData.length}
         </h1>
         <h1 className="text-2xl font-medium">Total Price : $ {cartsPrice} </h1>
         <button className="btn btn-warning">Pay</button>
@@ -73,9 +73,9 @@ const MyCart = () => {
           </thead>
           <tbody>
             {/* loop through all the cart items */}
-            {cartsData.map((cartItem, index) => (
+            {cartData.map((cartItem, index) => (
               <tr key={cartItem?._id}>
-                <th>{index + 1}</th>
+                <td>{index + 1}</td>
                 <td>
                   <div className="avatar">
                     <div className="mask mask-squircle h-12 w-12">
@@ -88,14 +88,14 @@ const MyCart = () => {
                 </td>
                 <td>{cartItem?.name}</td>
                 <td>{cartItem?.price}</td>
-                <th>
+                <td>
                   <button
-                    onClick={() => handleDeleteFromCarts(cartItem?._id)}
+                    onClick={() => handleDeleteFromCart(cartItem?._id)}
                     className="btn btn-xs btn-error"
                   >
                     <FaTrash></FaTrash>
                   </button>
-                </th>
+                </td>
               </tr>
             ))}
           </tbody>

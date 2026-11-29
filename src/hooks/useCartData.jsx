@@ -2,12 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "./useAxiosSecure";
 import useAuth from "./useAuth";
 
-const useCartsData = () => {
+const useCartData = () => {
   const axiosSecure = useAxiosSecure();
   const { user } = useAuth();
 
-  const { data: cartsData = [], refetch } = useQuery({
-    queryKey: ["cartsData", user?.email],
+  const { data: cartData = [], refetch } = useQuery({
+    queryKey: ["cartData", user?.email],
     queryFn: async () => {
       // "?email=" have to match req.query.email
       const res = await axiosSecure.get(`/carts?email=${user?.email}`);
@@ -15,7 +15,7 @@ const useCartsData = () => {
     },
   });
 
-  return [cartsData, refetch];
+  return [cartData, refetch];
 };
 
-export default useCartsData;
+export default useCartData;

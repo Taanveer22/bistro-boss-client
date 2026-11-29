@@ -1,7 +1,7 @@
 import Swal from "sweetalert2";
 import useAuth from "../hooks/useAuth";
 import { useLocation, useNavigate } from "react-router";
-import useCartsData from "../hooks/useCartsData";
+import useCartData from "../hooks/useCartData";
 import useAxiosSecure from "../hooks/useAxiosSecure";
 
 const ShopCard = ({ item }) => {
@@ -9,13 +9,12 @@ const ShopCard = ({ item }) => {
   const axiosSecure = useAxiosSecure();
   const navigate = useNavigate();
   const location = useLocation();
-  const [, refetch] = useCartsData();
+  const [, refetch] = useCartData();
 
   const { _id, name, image, recipe, price } = item;
 
   const handleAddToCartBtn = () => {
     // console.log(item);
-
     if (user?.email) {
       const cartItem = {
         menuId: _id,
