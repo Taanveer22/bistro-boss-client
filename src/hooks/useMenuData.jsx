@@ -1,22 +1,18 @@
-import { useEffect, useState } from "react";
 import useAxiosPublic from "./useAxiosPublic";
+import { useQuery } from "@tanstack/react-query";
 
 const useMenuData = () => {
-  const [menuData, setMenuData] = useState([]);
   const axiosPublic = useAxiosPublic();
 
-  useEffect(() => {
-    axiosPublic
-      .get("/menus")
-      .then((res) => {
-        setMenuData(res.data);
-      })
-      .catch((error) => {
-        console.log("faliled to fetch menu data", error);
-      });
-  }, [axiosPublic]);
+  const { data: menuData = [], refetch } = useQuery({
+    queryKey: ["menuData"],
+    queryFn: async () => {
+      const res = await axiosPublic.get("/menus");
+      return res.data;
+    },
+  });
 
-  return menuData;
+  return [menuData, refetch];
 };
 
 export default useMenuData;

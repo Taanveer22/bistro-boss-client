@@ -1,14 +1,40 @@
 import { FaEdit, FaTrash } from "react-icons/fa";
 import useMenuData from "../../hooks/useMenuData";
+import Swal from "sweetalert2";
+import useAxiosSecure from "../../hooks/useAxiosSecure";
 
 const ManageItems = () => {
-  const menuData = useMenuData() || [];
+  const axiosSecure = useAxiosSecure();
+  const [menuData, refetch] = useMenuData();
+  // console.log(menuData);
 
-  const handleDeleteFromMenu = (id) => {
-    console.log(id);
+  const handleDeleteFromMenu = (menuItem) => {
+    // console.log(menuItem);
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        const res = await axiosSecure.delete(`/menus/${menuItem._id}`);
+        console.log(res.data);
+        if (res?.data?.deletedCount > 0) {
+          // refetch place here to update the UI with the latest menuData
+          refetch();
+          Swal.fire({
+            title: "Deleted!",
+            text: "Menu item has been deleted.",
+            icon: "success",
+          });
+        }
+      }
+    });
   };
 
-  console.log(menuData);
   return (
     <section>
       <div className="flex items-center justify-evenly">
@@ -53,7 +79,7 @@ const ManageItems = () => {
                 </td>
                 <td>
                   <button
-                    onClick={() => handleDeleteFromMenu(menuItem?._id)}
+                    onClick={() => handleDeleteFromMenu(menuItem)}
                     className="btn btn-xs btn-error"
                   >
                     <FaTrash></FaTrash>

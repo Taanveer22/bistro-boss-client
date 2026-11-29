@@ -12,7 +12,7 @@ const AddItems = () => {
   const imageHostingApi = `https://api.imgbb.com/1/upload?key=${imgbbHostingKey}`;
 
   const onSubmit = async (data) => {
-    console.log(data);
+    // console.log(data);
     const imageFile = { image: data.image[0] };
     // console.log(imageFile);
     const res = await axiosPublic.post(imageHostingApi, imageFile, {
@@ -20,7 +20,7 @@ const AddItems = () => {
         "Content-Type": "multipart/form-data",
       },
     });
-    console.log(res.data);
+    // console.log(res.data);
     if (res?.data?.success) {
       const menuItem = {
         name: data.name,
@@ -31,8 +31,9 @@ const AddItems = () => {
       };
       // console.log(menuItem);
       const res2 = await axiosSecure.post("/menus", menuItem);
-      console.log(res2.data);
+      // console.log(res2.data);
       if (res2?.data?.insertedId) {
+        // reset place here to complete the form data
         reset();
         Swal.fire("Item added to menus");
       }

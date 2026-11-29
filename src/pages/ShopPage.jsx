@@ -30,25 +30,25 @@ const ShopPage = () => {
 
   const [tabIndex, setTabIndex] = useState(initialTab);
 
-  const foodMenu = useMenuData() || [];
-  // console.log(foodMenu);
+  const [menuData] = useMenuData();
+  // console.log(menuData);
 
-  const offeredMenu = foodMenu?.filter((item) => item.category === "offered");
-  console.log(offeredMenu);
+  const offeredMenu = menuData?.filter((item) => item.category === "offered");
+  // console.log(offeredMenu);
 
-  const saladMenu = foodMenu?.filter((item) => item.category === "salad");
+  const saladMenu = menuData?.filter((item) => item.category === "salad");
   // console.log(saladMenu);
 
-  const pizzaMenu = foodMenu?.filter((item) => item.category === "pizza");
+  const pizzaMenu = menuData?.filter((item) => item.category === "pizza");
   // console.log(pizzaMenu);
 
-  const soupMenu = foodMenu?.filter((item) => item.category === "soup");
+  const soupMenu = menuData?.filter((item) => item.category === "soup");
   // console.log(soupMenu);
 
-  const dessertMenu = foodMenu?.filter((item) => item.category === "dessert");
+  const dessertMenu = menuData?.filter((item) => item.category === "dessert");
   // console.log(dessertMenu);
 
-  const drinkMenu = foodMenu?.filter((item) => item.category === "drink");
+  const drinkMenu = menuData?.filter((item) => item.category === "drink");
   // console.log(drinksMenu);
 
   return (

@@ -10,35 +10,29 @@ import MenuPageCategory from "../shared/MenuPageCategory";
 import useMenuData from "../hooks/useMenuData";
 
 const MenuPage = () => {
-  const foodMenuData = useMenuData() || [];
-  console.log(foodMenuData);
+  const [menuData] = useMenuData();
+  // console.log(menuData);
 
-  const offeredMenuData = foodMenuData?.filter(
+  const offeredMenuData = menuData?.filter(
     (item) => item.category === "offered",
   );
   // console.log(offeredMenuData);
 
-  const saladMenuData = foodMenuData?.filter(
-    (item) => item.category === "salad",
-  );
+  const saladMenuData = menuData?.filter((item) => item.category === "salad");
   // console.log(saladMenuData);
 
-  const pizzaMenuData = foodMenuData?.filter(
-    (item) => item.category === "pizza",
-  );
+  const pizzaMenuData = menuData?.filter((item) => item.category === "pizza");
   // console.log(pizzaMenuData);
 
-  const soupMenuData = foodMenuData?.filter((item) => item.category === "soup");
+  const soupMenuData = menuData?.filter((item) => item.category === "soup");
   // console.log(soupMenuData);
 
-  const dessertMenuData = foodMenuData?.filter(
+  const dessertMenuData = menuData?.filter(
     (item) => item.category === "dessert",
   );
   // console.log(dessertMenuData);
 
-  const drinkMenuData = foodMenuData?.filter(
-    (item) => item.category === "drink",
-  );
+  const drinkMenuData = menuData?.filter((item) => item.category === "drink");
   // console.log(drinkMenuData);
 
   return (
