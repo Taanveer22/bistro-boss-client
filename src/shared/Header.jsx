@@ -20,7 +20,7 @@ const Header = () => {
         <NavLink to="/shop/offered">Shop</NavLink>
       </li>
       <li>
-        <NavLink to="/dashboard/user/myCart">
+        <NavLink to="/dashboard">
           <FaShoppingCart size={20}></FaShoppingCart>
           <div className="badge badge-sm badge-secondary">
             {cartsData.length}

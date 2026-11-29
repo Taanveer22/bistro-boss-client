@@ -9,6 +9,10 @@ import Dashboard from "../layouts/Dashboard";
 import MyCart from "../components/user/MyCart";
 import PrivateRoute from "./PrivateRoute";
 import AllUsers from "../components/admin/AllUsers";
+import AdminRoute from "./AdminRoute";
+import UserHome from "../components/user/UserHome";
+import AdminHome from "../components/admin/AdminHome";
+import AddItems from "../components/admin/AddItems";
 
 const publicRoutes = createBrowserRouter([
   {
@@ -46,12 +50,36 @@ const publicRoutes = createBrowserRouter([
     ),
     children: [
       {
+        path: "user/home",
+        element: <UserHome></UserHome>,
+      },
+      {
         path: "user/myCart",
         element: <MyCart></MyCart>,
       },
       {
+        path: "admin/home",
+        element: (
+          <AdminRoute>
+            <AdminHome></AdminHome>
+          </AdminRoute>
+        ),
+      },
+      {
         path: "admin/allUsers",
-        element: <AllUsers></AllUsers>,
+        element: (
+          <AdminRoute>
+            <AllUsers></AllUsers>
+          </AdminRoute>
+        ),
+      },
+      {
+        path: "admin/addItems",
+        element: (
+          <AdminRoute>
+            <AddItems></AddItems>
+          </AdminRoute>
+        ),
       },
     ],
   },
