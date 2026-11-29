@@ -1,10 +1,23 @@
 import { useForm } from "react-hook-form";
+import useAxiosPublic from "../../hooks/useAxiosPublic";
 
 const AddItems = () => {
   const { register, handleSubmit } = useForm({});
+  const axiosPublic = useAxiosPublic();
 
-  const onSubmit = (data) => {
+  const imgbbHostingKey = import.meta.env.VITE_IMGBB_HOSTING_KEY;
+  const imageHostingApi = `https://api.imgbb.com/1/upload?key=${imgbbHostingKey}`;
+
+  const onSubmit = async (data) => {
     console.log(data);
+    const imageFile = { image: data.image[0] };
+    console.log(imageFile);
+    const res = await axiosPublic.post(imageHostingApi, imageFile, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+    console.log(res.data);
   };
 
   return (
