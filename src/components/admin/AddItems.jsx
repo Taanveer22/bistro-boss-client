@@ -1,9 +1,12 @@
 import { useForm } from "react-hook-form";
 import useAxiosPublic from "../../hooks/useAxiosPublic";
+import useAxiosSecure from "../../hooks/useAxiosSecure";
+import Swal from "sweetalert2";
 
 const AddItems = () => {
-  const { register, handleSubmit } = useForm({});
+  const { register, handleSubmit, reset } = useForm({});
   const axiosPublic = useAxiosPublic();
+  const axiosSecure = useAxiosSecure();
 
   const imgbbHostingKey = import.meta.env.VITE_IMGBB_HOSTING_KEY;
   const imageHostingApi = `https://api.imgbb.com/1/upload?key=${imgbbHostingKey}`;
@@ -11,13 +14,29 @@ const AddItems = () => {
   const onSubmit = async (data) => {
     console.log(data);
     const imageFile = { image: data.image[0] };
-    console.log(imageFile);
+    // console.log(imageFile);
     const res = await axiosPublic.post(imageHostingApi, imageFile, {
       headers: {
         "Content-Type": "multipart/form-data",
       },
     });
     console.log(res.data);
+    if (res?.data?.success) {
+      const menuItem = {
+        name: data.name,
+        category: data.category,
+        recipe: data.recipe,
+        price: parseFloat(data.price),
+        image: res.data.data.display_url,
+      };
+      // console.log(menuItem);
+      const res2 = await axiosSecure.post("/menus", menuItem);
+      console.log(res2.data);
+      if (res2?.data?.insertedId) {
+        reset();
+        Swal.fire("Item added to menus");
+      }
+    }
   };
 
   return (
