@@ -2,6 +2,7 @@ import { FaEdit, FaTrash } from "react-icons/fa";
 import useMenuData from "../../hooks/useMenuData";
 import Swal from "sweetalert2";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
+import { Link } from "react-router";
 
 const ManageItems = () => {
   const axiosSecure = useAxiosSecure();
@@ -73,9 +74,11 @@ const ManageItems = () => {
                 <td>{menuItem?.name}</td>
                 <td>{menuItem?.price}</td>
                 <td>
-                  <button className="btn btn-xs btn-warning">
-                    <FaEdit></FaEdit>
-                  </button>
+                  <Link to={`/dashboard/admin/UpdateItem/${menuItem?._id}`}>
+                    <button className="btn btn-xs btn-warning">
+                      <FaEdit></FaEdit>
+                    </button>
+                  </Link>
                 </td>
                 <td>
                   <button

@@ -14,6 +14,7 @@ import UserHome from "../components/user/UserHome";
 import AdminHome from "../components/admin/AdminHome";
 import AddItems from "../components/admin/AddItems";
 import ManageItems from "../components/admin/ManageItems";
+import UpdateItem from "../components/admin/UpdateItem";
 
 const publicRoutes = createBrowserRouter([
   {
@@ -87,6 +88,14 @@ const publicRoutes = createBrowserRouter([
         element: (
           <AdminRoute>
             <ManageItems></ManageItems>
+          </AdminRoute>
+        ),
+      },
+      {
+        path: "admin/UpdateItem/:id",
+        element: (
+          <AdminRoute>
+            <UpdateItem></UpdateItem>
           </AdminRoute>
         ),
       },
