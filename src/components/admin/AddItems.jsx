@@ -3,13 +3,13 @@ import useAxiosPublic from "../../hooks/useAxiosPublic";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import Swal from "sweetalert2";
 
+const imgbbHostingKey = import.meta.env.VITE_IMGBB_HOSTING_KEY;
+const imageHostingApi = `https://api.imgbb.com/1/upload?key=${imgbbHostingKey}`;
+
 const AddItems = () => {
   const { register, handleSubmit, reset } = useForm({});
   const axiosPublic = useAxiosPublic();
   const axiosSecure = useAxiosSecure();
-
-  const imgbbHostingKey = import.meta.env.VITE_IMGBB_HOSTING_KEY;
-  const imageHostingApi = `https://api.imgbb.com/1/upload?key=${imgbbHostingKey}`;
 
   const onSubmit = async (data) => {
     // console.log(data);
@@ -99,7 +99,7 @@ const AddItems = () => {
           />
 
           {/* submit btn */}
-          <button className="btn btn-warning w-xs">Add Items</button>
+          <button className="btn btn-warning w-xs">Add Item</button>
         </fieldset>
       </form>
     </div>

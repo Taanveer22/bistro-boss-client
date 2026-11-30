@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import Container from "./Container";
 import SectionTitle from "./SectionTitle";
-import MenuItem from "./MenuItem";
 import { Link } from "react-router";
 import useAxiosPublic from "../hooks/useAxiosPublic";
+import MenuItemCard from "./MenuItemCard";
 
 const PopularMenu = () => {
   const [menu, setMenu] = useState([]);
@@ -33,7 +33,7 @@ const PopularMenu = () => {
         ></SectionTitle>
         <section className="grid gap-8 grid-cols-1 sm:grid-cols-2">
           {menu.map((element) => (
-            <MenuItem key={element._id} element={element}></MenuItem>
+            <MenuItemCard key={element._id} element={element}></MenuItemCard>
           ))}
         </section>
         <div className="flex justify-center items-center mt-4 ">

@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import MenuItem from "./MenuItem";
 import Container from "./Container";
+import MenuItemCard from "./MenuItemCard";
 
 const MenuPageCategory = ({ menuCategoryData, menuCategory }) => {
   return (
@@ -8,7 +8,7 @@ const MenuPageCategory = ({ menuCategoryData, menuCategory }) => {
       <Container>
         <section className="grid gap-8 grid-cols-1 sm:grid-cols-2">
           {menuCategoryData.map((element) => (
-            <MenuItem key={element._id} element={element}></MenuItem>
+            <MenuItemCard key={element._id} element={element}></MenuItemCard>
           ))}
         </section>
         <div className="flex justify-center items-center mt-4 ">
