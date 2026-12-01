@@ -15,6 +15,7 @@ import AdminHome from "../components/admin/AdminHome";
 import AddItems from "../components/admin/AddItems";
 import ManageItems from "../components/admin/ManageItems";
 import UpdateItem from "../components/admin/UpdateItem";
+import MyPayment from "../components/user/MyPayment";
 
 const publicRoutes = createBrowserRouter([
   {
@@ -58,6 +59,10 @@ const publicRoutes = createBrowserRouter([
       {
         path: "user/myCart",
         element: <MyCart></MyCart>,
+      },
+      {
+        path: "user/myPayment",
+        element: <MyPayment></MyPayment>,
       },
       {
         path: "admin/home",

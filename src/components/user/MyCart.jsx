@@ -2,6 +2,7 @@ import { FaTrash } from "react-icons/fa";
 import Swal from "sweetalert2";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import useCartData from "../../hooks/useCartData";
+import { Link } from "react-router";
 
 const MyCart = () => {
   const [cartData, refetch] = useCartData();
@@ -57,7 +58,15 @@ const MyCart = () => {
           Total Orders : {cartData.length}
         </h1>
         <h1 className="text-2xl font-medium">Total Price : $ {cartsPrice} </h1>
-        <button className="btn btn-warning">Pay</button>
+        {cartData.length ? (
+          <Link to="/dashboard/user/myPayment">
+            <button className="btn btn-warning">Pay</button>
+          </Link>
+        ) : (
+          <button disabled className="btn btn-warning">
+            Pay
+          </button>
+        )}
       </div>
       <div className="overflow-x-auto">
         <table className="table">
