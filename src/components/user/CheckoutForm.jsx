@@ -1,10 +1,32 @@
 import { CardElement, useElements, useStripe } from "@stripe/react-stripe-js";
+import useCartData from "../../hooks/useCartData";
+import { useEffect, useState } from "react";
+import useAxiosSecure from "../../hooks/useAxiosSecure";
 
 const CheckoutForm = () => {
   // Initialize the Stripe instance to handle payment actions
   const stripe = useStripe();
   // Initialize Elements to securely access form input data
   const elements = useElements();
+  const axiosSecure = useAxiosSecure();
+  const [clientSecrectInfo, setClientSecretInfo] = useState("");
+  const [cartData] = useCartData();
+  const totalCartPrice = cartData.reduce((accumulator, currentValue) => {
+    return accumulator + currentValue.price;
+  }, 0);
+
+  useEffect(() => {
+    axiosSecure
+      .post("/create-payment-intent", { price: totalCartPrice })
+      .then((res) => {
+        console.log(res.data);
+        console.log(res.data.clientSecret);
+        setClientSecretInfo(res.data.clientSecret);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, [axiosSecure, totalCartPrice]);
 
   // Function that runs when the user clicks the Pay button
   const handleSubmit = async (e) => {
@@ -41,6 +63,7 @@ const CheckoutForm = () => {
     <form onSubmit={handleSubmit}>
       <CardElement
         options={{
+          disableLink: true,
           style: {
             base: {
               fontSize: "16px",
@@ -57,7 +80,7 @@ const CheckoutForm = () => {
       ></CardElement>
       <button
         type="submit"
-        disabled={!stripe}
+        disabled={!stripe || !clientSecrectInfo}
         className="btn btn-sm my-3 btn-success"
       >
         Pay
