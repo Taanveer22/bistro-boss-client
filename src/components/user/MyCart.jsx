@@ -8,8 +8,8 @@ const MyCart = () => {
   const [cartData, refetch] = useCartData();
   const axiosSecure = useAxiosSecure();
 
-  const cartsPrice = cartData.reduce(
-    (total, currentValue) => total + currentValue.price,
+  const totalCartPrice = cartData.reduce(
+    (accumulator, currentValue) => accumulator + currentValue.price,
     0,
   );
 
@@ -57,7 +57,9 @@ const MyCart = () => {
         <h1 className="text-2xl font-medium">
           Total Orders : {cartData.length}
         </h1>
-        <h1 className="text-2xl font-medium">Total Price : $ {cartsPrice} </h1>
+        <h1 className="text-2xl font-medium">
+          Total Price : $ {totalCartPrice}
+        </h1>
         {cartData.length ? (
           <Link to="/dashboard/user/myPayment">
             <button className="btn btn-warning">Pay</button>

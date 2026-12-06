@@ -2,13 +2,18 @@ import { CardElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import useCartData from "../../hooks/useCartData";
 import { useEffect, useState } from "react";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
+import useAuth from "../../hooks/useAuth";
 
 const CheckoutForm = () => {
   // Initialize the Stripe instance to handle payment actions
   const stripe = useStripe();
   // Initialize Elements to securely access form input data
   const elements = useElements();
+
+  const { user } = useAuth();
   const axiosSecure = useAxiosSecure();
+  const [transactionId, setTransactionId] = useState("");
+  const [paymentMethodError, setPaymentMethodError] = useState("");
   const [clientSecrectInfo, setClientSecretInfo] = useState("");
   const [cartData] = useCartData();
   const totalCartPrice = cartData.reduce((accumulator, currentValue) => {
@@ -54,8 +59,44 @@ const CheckoutForm = () => {
     //5. Check if Stripe returned an error or successfully created the payment method
     if (error) {
       console.log("payment error", error);
+      setPaymentMethodError(error);
     } else {
       console.log("payment method", paymentMethod);
+    }
+
+    // 6. Confirm payment
+    const { paymentIntent, error: confirmPaymentError } =
+      await stripe.confirmCardPayment(clientSecrectInfo, {
+        payment_method: {
+          card: card,
+          billing_details: {
+            email: user?.email || "anonymous",
+            name: user?.name || "anonymous",
+          },
+        },
+      });
+    if (confirmPaymentError) {
+      console.log("confirm payment error", confirmPaymentError);
+    } else {
+      console.log("payment intent", paymentIntent);
+      if (paymentIntent.status === "succeeded") {
+        console.log("transaction id", paymentIntent.id);
+        setTransactionId(paymentIntent.id);
+
+        // save the payment process into the database
+        const paymentInfo = {
+          email: user?.email,
+          price: totalCartPrice,
+          transactionId: paymentIntent.id,
+          date: new Date(),
+          cartIds: cartData.map((item) => item._id),
+          menuItemIds: cartData.map((item) => item.menuId),
+          status: "pending",
+        };
+
+        const res = await axiosSecure.post("/payments", paymentInfo);
+        console.log("res data", res.data);
+      }
     }
   };
 
@@ -85,6 +126,8 @@ const CheckoutForm = () => {
       >
         Pay
       </button>
+      {paymentMethodError && <p>Payment Method Error: {paymentMethodError}</p>}
+      {transactionId && <p>Transaction Id : {transactionId}</p>}
     </form>
   );
 };
