@@ -3,6 +3,8 @@ import useCartData from "../../hooks/useCartData";
 import { useEffect, useState } from "react";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import useAuth from "../../hooks/useAuth";
+import Swal from "sweetalert2";
+import { useNavigate } from "react-router";
 
 const CheckoutForm = () => {
   // Initialize the Stripe instance to handle payment actions
@@ -12,25 +14,28 @@ const CheckoutForm = () => {
 
   const { user } = useAuth();
   const axiosSecure = useAxiosSecure();
+  const navigate = useNavigate();
   const [transactionId, setTransactionId] = useState("");
   const [paymentMethodError, setPaymentMethodError] = useState("");
   const [clientSecrectInfo, setClientSecretInfo] = useState("");
-  const [cartData] = useCartData();
+  const [cartData, refetch] = useCartData();
   const totalCartPrice = cartData.reduce((accumulator, currentValue) => {
     return accumulator + currentValue.price;
   }, 0);
 
   useEffect(() => {
-    axiosSecure
-      .post("/create-payment-intent", { price: totalCartPrice })
-      .then((res) => {
-        console.log(res.data);
-        console.log(res.data.clientSecret);
-        setClientSecretInfo(res.data.clientSecret);
-      })
-      .catch((error) => {
-        console.log(error);
-      });
+    if (totalCartPrice > 0) {
+      axiosSecure
+        .post("/create-payment-intent", { price: totalCartPrice })
+        .then((res) => {
+          console.log(res.data);
+          console.log(res.data.clientSecret);
+          setClientSecretInfo(res.data.clientSecret);
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    }
   }, [axiosSecure, totalCartPrice]);
 
   // Function that runs when the user clicks the Pay button
@@ -96,6 +101,12 @@ const CheckoutForm = () => {
 
         const res = await axiosSecure.post("/payments", paymentInfo);
         console.log("res data", res.data);
+
+        if (res.data?.paymentResult?.insertedId) {
+          refetch();
+          Swal.fire("Payment done");
+          navigate("/dashboard/user/paymentHistory");
+        }
       }
     }
   };

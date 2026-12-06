@@ -18,7 +18,7 @@ const ShopCard = ({ item }) => {
     if (user?.email) {
       const cartItem = {
         menuId: _id,
-        customerEmail: user.email,
+        email: user.email,
         name,
         image,
         recipe,
