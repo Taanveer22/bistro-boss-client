@@ -1,14 +1,10 @@
 import {
-  FaBook,
-  FaCalendar,
   FaFileSignature,
   FaHome,
   FaPaypal,
   FaShoppingCart,
   FaUsers,
 } from "react-icons/fa";
-import { FaBookBookmark } from "react-icons/fa6";
-import { MdRateReview } from "react-icons/md";
 import { RiAlignItemBottomFill } from "react-icons/ri";
 import { NavLink, Outlet } from "react-router";
 import useAdminRole from "../hooks/useAdminRole";
@@ -43,12 +39,6 @@ const Dashboard = () => {
                   </NavLink>
                 </li>
                 <li>
-                  <NavLink to="/dashboard/admin/manageBookings">
-                    <FaBookBookmark></FaBookBookmark>
-                    <span>Manage Bookings</span>
-                  </NavLink>
-                </li>
-                <li>
                   <NavLink to="/dashboard/admin/allUsers">
                     <FaUsers></FaUsers>
                     <span>All Users</span>
@@ -64,12 +54,6 @@ const Dashboard = () => {
                   </NavLink>
                 </li>
                 <li>
-                  <NavLink to="/dashboard/user/reservation">
-                    <FaCalendar></FaCalendar>
-                    <span>Reservation</span>
-                  </NavLink>
-                </li>
-                <li>
                   <NavLink to="/dashboard/user/paymentHistory">
                     <FaPaypal></FaPaypal>
                     <span>Payment History</span>
@@ -79,18 +63,6 @@ const Dashboard = () => {
                   <NavLink to="/dashboard/user/myCart">
                     <FaShoppingCart></FaShoppingCart>
                     <span>My Cart</span>
-                  </NavLink>
-                </li>
-                <li>
-                  <NavLink to="/dashboard/user/addReview">
-                    <MdRateReview></MdRateReview>
-                    <span>Add Review</span>
-                  </NavLink>
-                </li>
-                <li>
-                  <NavLink to="/dashboard/user/myBooking">
-                    <FaBook></FaBook>
-                    <span>My Booking</span>
                   </NavLink>
                 </li>
               </>

@@ -3,9 +3,11 @@ import Container from "./Container";
 import useAuth from "../hooks/useAuth";
 import { FaShoppingCart } from "react-icons/fa";
 import useCartData from "../hooks/useCartData";
+import useAdminRole from "../hooks/useAdminRole";
 
 const Header = () => {
   const { user, signOutUser } = useAuth();
+  const [isAdmin] = useAdminRole();
   const [cartData] = useCartData();
 
   const links = (
@@ -27,6 +29,16 @@ const Header = () => {
           </div>
         </NavLink>
       </li>
+      {user && isAdmin && (
+        <li>
+          <NavLink to="/dashboard/admin/home">Admin Dashboard</NavLink>
+        </li>
+      )}
+      {user && !isAdmin && (
+        <li>
+          <NavLink to="/dashboard/user/home">User Dashboard</NavLink>
+        </li>
+      )}
     </>
   );
 
